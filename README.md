@@ -32,7 +32,21 @@ On a 2 GB TCL Google TV this disabled 25 bloat apps and cut the home screen's me
 
 The prompt is short on purpose; Claude works out the details. The gotchas below are there in case it gets stuck.
 
-## Do it by hand (macOS)
+## DQ10 (or any generic Android TV box) — one script
+
+```bash
+./setup.sh --no-launcher          # one-time: Python ADB client (no JDK needed yet)
+./setup-dq10.sh                   # interactive: probe → backup → debloat → launcher → restore script
+```
+
+The script asks you which apps to keep and which streaming apps to pin in the dock, then does
+everything else automatically. Screenshots land in `examples/dq10/screenshots/`. Undo anytime:
+
+```bash
+bash examples/dq10/restore.sh
+```
+
+## TCL Google TV — by hand (macOS)
 
 ```bash
 ./setup.sh                                                  # Python ADB client, JDK 17, Android SDK
