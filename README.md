@@ -32,6 +32,19 @@ On a 2 GB TCL Google TV this disabled 25 bloat apps and cut the home screen's me
 
 The prompt is short on purpose; Claude works out the details. The gotchas below are there in case it gets stuck.
 
+## HY300 projector (JMGO / Dangbei) — one script
+
+```bash
+./setup.sh --no-launcher          # one-time: Python ADB client (no JDK needed yet)
+./setup-hy300.sh                  # interactive: probe → backup → debloat → launcher → restore script
+```
+
+Screenshots land in `examples/hy300/screenshots/`. Undo anytime:
+
+```bash
+bash examples/hy300/restore.sh
+```
+
 ## DQ10 (or any generic Android TV box) — one script
 
 ```bash
@@ -104,7 +117,7 @@ Change the dock: edit `config.xml`, then run `launcher/build-and-install.sh`.
 
 Android TV and Google TV: TCL, Xiaomi/Redmi, Hisense, Sony, OnePlus, Realme, Nvidia Shield,
 Chromecast with Google TV and most others. Not Samsung (Tizen), LG (webOS) or Fire TV.
-Tested on: TCL Google TV (Android 11). Add yours to `examples/`.
+Tested on: TCL Google TV (Android 11), JMGO HY300 projector. Add yours to `examples/`.
 
 ## Credits
 
